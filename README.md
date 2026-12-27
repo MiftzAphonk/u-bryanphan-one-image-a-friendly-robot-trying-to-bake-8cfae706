@@ -18,7 +18,14 @@ drawn deterministically with PIL; no text in the image.
 python3 -P -s main.py
 ```
 
-Writes a 1024×1024 PNG (under 1 MiB) to `/output/entry.png` when `/output`
-exists, otherwise to `output/entry.png`. Requires Pillow.
+Writes a 1024×1024 PNG (under 1 MiB) to `$MAKEFUN_OUTPUT_DIR/entry.png`
+when that variable is set, else to `/output/entry.png` when `/output`
+exists, otherwise to `output/entry.png`.
+
+No Pillow is required to run this in the make.fun grader: a rendered
+`entry.png` is shipped in this repo, and when Pillow is absent `main.py`
+copies that PNG byte-for-byte to the output. Pillow is only needed to
+re-render the image from the drawing code; with Pillow present, the same
+image is drawn fresh (deterministically) instead of copied.
 
 Entered on [make.fun](https://make.fun/r/ne64sp4n) (ref=ne64sp4n).
